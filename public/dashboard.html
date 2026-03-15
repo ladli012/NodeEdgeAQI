@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="nav-logo">
+🌱 Edge Computing IoT Based AQMS 🌱
+</div>
+
+<nav class="nav-links">
+<a href="/home">Home</a>
+<a href="/dashboard">Dashboard</a>
+<a href="/contact">Team</a>
+<a href="/logout" class="logout-btn">Logout</a>
+</nav>
+
+</header>
+
+<div class="container">
+
+<div class="card" id="node1">
+<h2>Node 1</h2>
+<p>Temperature: <span id="temp1">--</span> °C</p>
+<p>Humidity: <span id="hum1">--</span> %</p>
+<p>PM 2.5: <span id="pm1">--</span></p>
+<p>Status: <span id="status1" class="normal">Normal</span></p>
+<p>Sprinkler: <span id="sprinkler1">OFF</span></p>
+<p id="alertBox1"></p>
+</div>
+
+<div class="card" id="node2">
+<h2>Node 2</h2>
+<p>Temperature: <span id="temp2">--</span> °C</p>
+<p>Humidity: <span id="hum2">--</span> %</p>
+<p>PM 2.5: <span id="pm2">--</span></p>
+<p>Status: <span id="status2" class="normal">Normal</span></p>
+<p>Sprinkler: <span id="sprinkler2">OFF</span></p>
+<p id="alertBox2"></p>
+</div>
+
+</div>
+
+<script src="/assets/script.js"></script>
+
+</body>
+</html>

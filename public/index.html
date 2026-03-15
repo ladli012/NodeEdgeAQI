@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NodeEdge AQMS | Future of IoT</title>
+    <link rel="stylesheet" href="/assets/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #00d2ff;
+            --secondary-color: #3a7bd5;
+            --accent-green: #00ff88;
+            --dark-bg: #0f172a;
+            --glass-bg: rgba(255, 255, 255, 0.07);
+            --glass-border: rgba(255, 255, 255, 0.12);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a, #000);
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- Modern Glass Navbar --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        .nav-logo {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: #cbd5e1;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--primary-color);
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .logout-btn {
+            background: rgba(255, 77, 77, 0.15);
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 77, 77, 0.3);
+            color: #ff4d4d !important;
+        }
+
+        .logout-btn:hover {
+            background: #ff4d4d;
+            color: white !important;
+            box-shadow: 0 0 15px rgba(255, 77, 77, 0.4);
+        }
+
+        /* --- Container Adjustments --- */
+        .container {
+            max-width: 1250px;
+            margin: 120px auto 60px; /* Space for fixed navbar */
+            padding: 0 30px;
+            text-align: center;
+        }
+
+        .main-title { 
+            font-size: 3.5rem; 
+            margin-bottom: 15px; 
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(to bottom, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: #94a3b8;
+            max-width: 750px;
+            margin: 0 auto 60px;
+            line-height: 1.7;
+        }
+
+        /* --- Feature Grid --- */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 25px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(8px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transition: 0.5s;
+        }
+
+        .feature-card:hover::before { left: 100%; }
+
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 210, 255, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .feature-card img {
+            width: 100%;
+            height: 300px; 
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            filter: brightness(0.9);
+            transition: 0.5s ease;
+        }
+
+        .feature-card:hover img {
+            filter: brightness(1.1);
+        }
+
+        .feature-card h2 { 
+            font-size: 1.7rem; 
+            color: var(--primary-color);
+            margin: 10px 0; 
+            font-weight: 600;
+        }
+        
+        .feature-card p { 
+            font-size: 1rem; 
+            color: #94a3b8; 
+            margin: 0; 
+            line-height: 1.6;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            margin-top: 80px;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: 0.4s;
+            box-shadow: 0 10px 25px rgba(0, 210, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-btn:hover {
+            box-shadow: 0 0 35px var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-logo">
+            🌱 Edge Computing IoT Based AQMS 🌱
+        </div>
+        <nav class="nav-links">
+            <a href="/home">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/contact">Team</a>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <h1 class="main-title">Smart Air Quality</h1>
+        <p class="subtitle">A smart IoT solution utilizing Edge Computing to monitor and combat pollution levels instantly with real-time automated responses.</p>
+
+        <div class="feature-grid">
+            
+            <div class="feature-card">
+                <img src="/assets/images/good-air-quality-clean-outdoor-600nw-2421635111.png" alt="Real-time IoT NodeEdge Sensor">
+                <h2>Real-time IoT</h2>
+                <p>Precise monitoring of PM2.5, Temperature, and Humidity with zero latency cloud syncing.</p>
+            </div>
+
+            <div class="feature-card">
+                <img src="/assets/images/image1.jpg" alt="Edge Computing Process">
+                <h2>Edge Intelligence</h2>
+                <p>Advanced data processing at the source for immediate decision making and high reliability.</p>
+            </div>
+
+            <div class="feature-card">
+                <img src="/assets/images/grade.webp" alt="Automated Dust Sprinkler">
+                <h2>Smart Suppression</h2>
+                <p>Automated sprinkler activation when pollution thresholds are breached, ensuring safety.</p>
+            </div>
+
+        </div>
+
+        <div class="cta-section">
+            <a href="/dashboard" class="cta-btn">Explore Live Dashboard</a>
+        </div>
+    </div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | NodeEdge AQMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --dark-bg: #0f172a;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top, #1e293b, #0f172a);
+            color: white; margin: 0; padding: 0; overflow-x: hidden;
+        }
+
+        /* Navbar */
+        header {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        nav a {
+            color: white; text-decoration: none; margin-left: 25px;
+            font-weight: 500; transition: 0.3s; text-transform: uppercase;
+        }
+
+        nav a:hover { color: var(--primary); }
+
+        /* Hero Section */
+        .hero { text-align: center; padding: 80px 20px; }
+        .hero h1 { font-size: 3.5rem; margin: 0; background: linear-gradient(to right, #fff, var(--primary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: #94a3b8; font-size: 1.2rem; margin-top: 10px; }
+
+        /* --- BADI IMAGES GRID --- */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            padding: 20px 50px 80px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 210, 255, 0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px; /* Badi Height */
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card-content { padding: 25px; text-align: center; }
+        .card-content h3 { color: var(--primary); margin: 0 0 10px; font-size: 1.5rem; }
+        .card-content p { color: #94a3b8; font-size: 0.95rem; line-height: 1.5; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h2 style="margin:0; color:var(--primary);">🌱 NodeEdge</h2>
+    <nav>
+        <a href="/home">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/contact">Team</a>
+        <a href="/logout" style="color: #ff4d4d;">Logout</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Breathe Smarter</h1>
+    <p>Advanced Edge-IoT Solution for Real-Time Air Quality Management.</p>
+</section>
+
+<div class="image-grid">
+    <div class="card">
+        <img src="/assets/images/good-air-quality-clean-outdoor-600nw-2421635111.png">
+        <div class="card-content">
+            <h3>Clean Environment</h3>
+            <p>Visualizing a world with zero pollution through smart tech.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="/assets/images/image1.jpg">
+        <div class="card-content">
+            <h3>IoT Edge Nodes</h3>
+            <p>Smart sensors processing data instantly at the source.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="/assets/images/grade.webp">
+        <div class="card-content">
+            <h3>AQI Grading</h3>
+            <p>Detailed analysis of PM2.5 and humidity levels.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html> -->
